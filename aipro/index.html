@@ -111,7 +111,7 @@
     </tr>
     <tr>
       <td>视频素材</td><td>Gemini Omni 1.2 Flash</td>
-      <td><span class="tag t-stop">卡住</span><br>要求授予 Drive 全盘权限</td>
+      <td><span class="tag t-ok">通过，有小瑕疵</span><br>10 秒 9:16 1080p，带音轨，音量偏轻</td>
     </tr>
   </tbody>
 </table>
@@ -168,24 +168,30 @@
   <b>这个口径得你定。</b>
 </div>
 
-<h2>六、视频：为什么没跑成</h2>
+<h2>六、视频：Omni 1.2 Flash 实测</h2>
 
-<p>模型本身是通的，Gemini Omni 1.2 Flash 能生成 15 秒、带原生音频、支持 9:16 和 1080p。点运行之后弹出一句话：</p>
+<p>你同意开 Drive 权限之后，我重新点了运行。提示词只有一句：银灰金属细框眼镜放在灰色台面上，慢推近，窗光，浅景深，无文字、无人物。</p>
 
-<div class="callout">
-  <b>Temporary Chat is not supported ——</b>
-  Video features are only available when saving conversations to Google Drive.
-</div>
+<video controls playsinline preload="metadata" poster="omni-frame-1.jpg" src="omni-video-10s.mp4" style="width:100%;max-width:360px;border-radius:8px"></video>
 
-<p>点「Enable Google Drive」之后，跳出来的是一个 OAuth 授权页，要的权限是 <code>auth/drive</code> 加 <code>drive.install</code>——<b>等于把你整个 Google 云端硬盘的读写权限交给它</b>。</p>
+<table>
+  <tbody>
+    <tr><td>规格</td><td>1080×1920，24fps，10.03 秒，H.264 + AAC 立体声，4.7MB</td></tr>
+    <tr><td>画面</td><td>镜腿、铰链、鼻托都完整，没有封面图那种断腿。镜头从推近特写，到窗光中景，再到铰链微距</td></tr>
+    <tr><td>瑕疵</td><td>开头左侧鼻托略糊，近看有轻微形变</td></tr>
+    <tr><td>音轨</td><td>平均 -38 dB，峰值 -13 dB，偏轻，后期要补音量</td></tr>
+    <tr><td>时长</td><td>这次只出了 10 秒，没到 15 秒上限。要 20 秒的片子，得分段生成再拼</td></tr>
+  </tbody>
+</table>
 
-<p>到这一步我停下来了。这不是「点一下就好」的设置项，是账号级授权，该由你决定。</p>
+<p>三帧抽样（第 1、5、9 秒）：</p>
+<p><img src="omni-frame-1.jpg" style="width:31%"> <img src="omni-frame-5.jpg" style="width:31%"> <img src="omni-frame-9.jpg" style="width:31%"></p>
 
 <h2>七、结论</h2>
 
-<p>关掉 Antigravity 之后，剩下能用的东西比我原先估计的多：脚本、封面、BGM、配音四条线都能在不开结算账号的前提下跑出真东西。真正缺的只有视频生成，而它缺的是一个授权决定，不是钱。</p>
+<p>脚本、封面、BGM、配音、视频五条线现在都能在不开结算账号的前提下跑出真东西。你拍板的三件事已经定了：Drive 权限已开，口播按 4 字/秒，封面继续用 AI 生成。</p>
 
-<p>要往下走，有三件事等你点头：① 视频那条要不要开 Drive 权限；② 口播到底按 4 字/秒还是 2.4 字/秒；③ 封面图这条路要不要继续用 AI 生成，还是回到实拍。</p>
+<p>还没解决的有两件：① TTS 实际语速 2.44 字/秒，和 4 字/秒的口径差 1.4 倍，后期要提速或精简稿子；② 视频单次只有 10 秒左右，成片要分段拼接。</p>
 
 <footer>
   本页由 章鱼学长Shadow 生成 · 2026-12-13<br>
