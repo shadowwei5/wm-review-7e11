@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Google AI Pro 能力实测 · 量镜</title>
+<style>
+  :root{
+    --paper:#f7f5f0;
+    --ink:#1c1b19;
+    --muted:#6b665e;
+    --line:#ddd8cf;
+    --accent:#b4472c;
+    --ok:#2f6b46;
+    --warn:#9a6b12;
+    --stop:#a33026;
+    --card:#fffdf9;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:17px;
+    background-image:radial-gradient(circle at 20% 0%,rgba(180,71,44,.05),transparent 55%);
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 72px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:31px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  h2{font-size:20px;margin:44px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+  h2:first-of-type{border-top:none;padding-top:0}
+  p{margin:0 0 14px}
+  .lead{font-size:18px}
+  .verdict{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:16px 18px;margin:20px 0 8px;border-radius:2px;
+  }
+  .verdict strong{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  td:first-child{white-space:nowrap;font-weight:600}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;white-space:nowrap}
+  .t-ok{background:#e6f0e8;color:var(--ok)}
+  .t-warn{background:#f6edda;color:var(--warn)}
+  .t-stop{background:#f7e4e1;color:var(--stop)}
+  .shot{border:1px solid var(--line);background:var(--card);border-radius:3px;padding:14px 16px;margin:0 0 14px}
+  .shot h3{margin:0 0 6px;font-size:16px}
+  .shot .meta{font-size:13px;color:var(--muted);margin:0 0 8px}
+  .shot p{margin:0;font-size:15px}
+  figure{margin:18px 0}
+  img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#eee}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+  audio{width:100%;margin:8px 0 4px}
+  .script{padding-left:0;list-style:none;margin:16px 0}
+  .script li{
+    border-left:3px solid var(--line);padding:10px 0 10px 14px;margin:0 0 6px;font-size:15px;
+  }
+  .script .n{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+  .script .v{font-weight:700}
+  .script .d{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+  .num{font-variant-numeric:tabular-nums}
+  .callout{background:#fbf3e8;border:1px solid #e8d9c2;padding:14px 16px;border-radius:3px;margin:16px 0;font-size:15px}
+  .callout b{color:var(--warn)}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  code{background:#efeae1;padding:1px 5px;border-radius:3px;font-size:.92em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">实测报告 · 2026-12-13</div>
+  <h1>Google AI Pro 还能给我什么</h1>
+  <p class="sub">关掉 Antigravity 之后，把内容工序逐项跑一遍 · 章鱼学长Shadow</p>
+</header>
+
+<p class="lead">五项测试，四项拿到真实产物，一项卡在一个需要你点头的授权上。</p>
+
+<div class="verdict">
+  <strong>最关键的发现：</strong>AI Studio 的 Playground 走的是「方案额度」，不是 API 的免费层。
+  同一个账号，用 API key 调 <code>gemini-4-neon</code> 返回 429，在 Playground 里选同一档模型却能正常出结果。
+  <b>不需要开结算账号。</b>
+</div>
+
+<h2>一、测试结果总表</h2>
+
+<table>
+  <thead>
+    <tr><th>工序</th><th>模型</th><th>结果</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>脚本</td><td>Gemini 4 Neon</td>
+      <td><span class="tag t-ok">通过</span><br>1 分 04 秒出稿，70 字 / 20 秒</td>
+    </tr>
+    <tr>
+      <td>封面图</td><td>Nano Banana 3</td>
+      <td><span class="tag t-warn">可用有瑕疵</span><br>1752×2336，右镜腿断开</td>
+    </tr>
+    <tr>
+      <td>背景音乐</td><td>Lyria 3 Pro</td>
+      <td><span class="tag t-ok">通过</span><br>99 秒，44.1kHz 立体声</td>
+    </tr>
+    <tr>
+      <td>口播配音</td><td>gemini-3.8-flash-tts</td>
+      <td><span class="tag t-warn">可用但偏慢</span><br>28.7 秒，语速 2.44 字/秒</td>
+    </tr>
+    <tr>
+      <td>视频素材</td><td>Gemini Omni 1.2 Flash</td>
+      <td><span class="tag t-stop">卡住</span><br>要求授予 Drive 全盘权限</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>二、脚本：Neon 出的 8 镜 20 秒</h2>
+
+<p>这是我给它的约束条件：口播不超过 80 字、不放任何网址二维码、不提姓名头衔、不写「永久免费」、不碰医疗功效、不让观众报脸宽、产品只叫「量镜」。</p>
+
+<ul class="script">
+  <li><span class="n">镜 1 · 2 秒</span><br><span class="v">挑镜框总怕不合适？</span><span class="d">近景实拍，人物在镜前反复试戴两副镜框，微微皱眉</span></li>
+  <li><span class="n">镜 2 · 3 秒</span><br><span class="v">试试量镜，网页打开就能用，</span><span class="d">俯拍手部特写，手指点开浏览器进入量镜界面</span></li>
+  <li><span class="n">镜 3 · 2 秒</span><br><span class="v">不用下载安装。</span><span class="d">屏幕特写推镜，浮现「免下载」「免安装」标签</span></li>
+  <li><span class="n">镜 4 · 2 秒</span><br><span class="v">把镜框套在脸上，</span><span class="d">手指轻点选框，镜框轮廓叠在画面人脸的眼部</span></li>
+  <li><span class="n">镜 5 · 3 秒</span><br><span class="v">对比比例、宽度、形状，</span><span class="d">快切不同镜框：偏宽、偏窄、圆框、方框</span></li>
+  <li><span class="n">镜 6 · 2 秒</span><br><span class="v">适不适合一眼看清。</span><span class="d">左右对比，左偏窄右协调，画外人物点头</span></li>
+  <li><span class="n">镜 7 · 4 秒</span><br><span class="v">免费开放，不收费，暂时不做别的用途。</span><span class="d">中景人物放下手机微笑，留白处弹三行卡片</span></li>
+  <li><span class="n">镜 8 · 2 秒</span><br><span class="v">选镜框，先用量镜。</span><span class="d">极简定版，「量镜」二字与细线镜框图形</span></li>
+</ul>
+
+<div class="callout">
+  <b>字数核过了，是我自己算的，不是信它：</b>
+  纯汉字 70 字，总时长 20 秒，全片平均 <span class="num">3.50 字/秒</span>。
+  逐镜最快的是镜 1 和镜 6，都是 <span class="num">4.00 字/秒</span>，正好卡在上限。
+  含标点则是 84 字。
+</div>
+
+<h2>三、封面图</h2>
+
+<figure>
+  <img src="media/cover-1200.jpg" alt="Nano Banana 3 生成的量镜封面图">
+  <figcaption>1752×2336（3:4）· Nano Banana 3 · 约 30 秒出图</figcaption>
+</figure>
+
+<p><strong>能用的部分：</strong>光位、质感、留白都到位，上方三分之一正好空着给标题，调性也确实是独立开发者产品该有的克制。</p>
+<p><strong>不能用的问题：</strong>右边那条镜腿是断开的，跟镜框没有连上；左侧鼻托的位置也不对。整副眼镜的结构经不起近看。<b>这张只能当构图参考，不能直接上。</b></p>
+
+<h2>四、背景音乐</h2>
+
+<p>提示词里给了段落结构：<code>[Intro]</code> 柔和铺底 → <code>[Verse]</code> 脉冲进入 → <code>[Build]</code> 轻微推进 → <code>[Outro]</code> 自然收尾。它一次给了 99 秒，比要的 30 秒长，前面这 30 秒可以直接用。</p>
+<audio controls preload="metadata" src="media/bgm-30s.mp3"></audio>
+<p class="sub">前 30 秒试听 · 完整版 99 秒已存档</p>
+
+<h2>五、口播配音</h2>
+
+<p>用全片口播文本直接合成，音色 Kore，中文自然度不错，没有明显的机器味。</p>
+<audio controls preload="metadata" src="media/vo-kore.mp3"></audio>
+<p class="sub">28.7 秒 · 24kHz</p>
+
+<div class="callout">
+  <b>这里有个必须处理的落差：</b>
+  我们一直按 <span class="num">4 字/秒</span> 算时长，但 TTS 实际读出来是 <span class="num">2.44 字/秒</span>。
+  70 字的稿子，按 4 字/秒算是 17.5 秒，TTS 实际跑了 28.7 秒——整整多出 11 秒。
+  要么把语速在剪辑里提上去（会损失一点自然度），要么按 2.4 字/秒 重新写稿，也就是 20 秒只能放 48 个字。
+  <b>这个口径得你定。</b>
+</div>
+
+<h2>六、视频：为什么没跑成</h2>
+
+<p>模型本身是通的，Gemini Omni 1.2 Flash 能生成 15 秒、带原生音频、支持 9:16 和 1080p。点运行之后弹出一句话：</p>
+
+<div class="callout">
+  <b>Temporary Chat is not supported ——</b>
+  Video features are only available when saving conversations to Google Drive.
+</div>
+
+<p>点「Enable Google Drive」之后，跳出来的是一个 OAuth 授权页，要的权限是 <code>auth/drive</code> 加 <code>drive.install</code>——<b>等于把你整个 Google 云端硬盘的读写权限交给它</b>。</p>
+
+<p>到这一步我停下来了。这不是「点一下就好」的设置项，是账号级授权，该由你决定。</p>
+
+<h2>七、结论</h2>
+
+<p>关掉 Antigravity 之后，剩下能用的东西比我原先估计的多：脚本、封面、BGM、配音四条线都能在不开结算账号的前提下跑出真东西。真正缺的只有视频生成，而它缺的是一个授权决定，不是钱。</p>
+
+<p>要往下走，有三件事等你点头：① 视频那条要不要开 Drive 权限；② 口播到底按 4 字/秒还是 2.4 字/秒；③ 封面图这条路要不要继续用 AI 生成，还是回到实拍。</p>
+
+<footer>
+  本页由 章鱼学长Shadow 生成 · 2026-12-13<br>
+  所有产物均为当次实测，未做后期修图或修音
+</footer>
+
+</div>
+</body>
+</html>
