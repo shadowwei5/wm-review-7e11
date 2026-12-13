@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>量镜 · 样片验收</title>
+<style>
+  :root{
+    --bg:#0a0b0d; --panel:#121418; --line:#23262c;
+    --fg:#f2f0eb; --muted:#9a9793; --accent:#ff6a00; --accent-soft:#3a2415;
+    --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  .kicker{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(28px,7vw,40px);line-height:1.15;margin:12px 0 8px;letter-spacing:-.02em;font-weight:750}
+  .sub{color:var(--muted);font-size:15px;margin:0}
+  .meta{font:12px/1.6 var(--mono);color:var(--muted);margin-top:14px}
+  section{margin-top:44px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 16px;font-family:var(--mono)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
+  .card-body{padding:18px 18px 20px}
+  .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .num{font:600 12px/1 var(--mono);color:var(--accent);border:1px solid var(--accent-soft);background:var(--accent-soft);padding:5px 8px;border-radius:6px}
+  h3{font-size:19px;margin:0;letter-spacing:-.01em;font-weight:680}
+  .tag{font:11px/1 var(--mono);color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:999px}
+  .look{margin:12px 0 0;font-size:15px;color:#d8d4cd}
+  .look b{color:var(--accent);font-weight:650}
+  video,img{display:block;width:100%;height:auto;background:#000}
+  video{max-height:70vh;object-fit:contain;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .imgwrap img{max-height:72vh;object-fit:contain}
+  .imgwrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#000}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000}
+  .grid img{width:100%;height:100%;object-fit:cover}
+  .path{font:12px/1.5 var(--mono);color:var(--muted);word-break:break-all;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .note{background:linear-gradient(180deg,#15181d,#101215);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:16px 18px;margin:18px 0}
+  .note p{margin:0 0 8px;font-size:15px}
+  .note p:last-child{margin:0}
+  .note .h{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  ol{padding-left:22px;margin:0}
+  ol li{margin-bottom:8px;font-size:15px;color:#d8d4cd}
+  a{color:var(--accent)}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font:12px/1.7 var(--mono);color:var(--muted)}
+  @media (max-width:420px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">FaceFit / 量镜</div>
+    <h1>样片验收</h1>
+    <p class="sub">这一页是给你在手机上看片用的。从上往下，按编号看完即可，不用回电脑。</p>
+    <div class="meta">2026-12-13 19:10 · 5 个视频/图集 · 局域网直连，不经过任何云</div>
+  </header>
+
+  <section>
+    <h2>一 · 视频样片</h2>
+
+    <article class="card">
+      <div class="card-body">
+        <div class="head"><span class="num">01</span><h3>V3 · 20 秒开场</h3><span class="tag">最新视频</span></div>
+        <p class="look"><b>请看三点：</b>镜片有没有一点玻璃感；阴影转动时是否跟着变；结尾那句因果链听不听得懂。整条没有旁白，只看画面节奏。</p>
+        <div class="path">H:\ccwork\We-Media\工作台\FaceFit-v3.mp4 · 20.0s · 900×1600 · 3.05MB</div>
+      </div>
+      <video controls playsinline preload="metadata" src="media/FaceFit-v3.mp4"></video>
+    </article>
+
+    <article class="card">
+      <div class="card-body">
+        <div class="head"><span class="num">02</span><h3>V2 · 上一版对照</h3><span class="tag">对照用</span></div>
+        <p class="look"><b>请看一点：</b>和 01 比，镜片反光和阴影哪一版更假。不需要评价其他。</p>
+        <div class="path">H:\ccwork\We-Media\工作台\FaceFit-v2.mp4 · 2.84MB</div>
+      </div>
+      <video controls playsinline preload="metadata" src="media/FaceFit-v2.mp4"></video>
+    </article>
+  </section>
+
+  <section>
+    <h2>二 · 真实眼镜模型 · 静帧测试</h2>
+
+    <div class="note">
+      <div class="h">这组不是成片</div>
+      <p>它证明的是「能不能用你真实那副眼镜的模型来渲染」。现在的问题是构图和材质，不是模型。请只判断一件事：<b>它像不像一副真眼镜。</b></p>
+    </div>
+
+    <article class="card">
+      <div class="card-body">
+        <div class="head"><span class="num">03</span><h3>V4 · 正面 + 带标尺</h3><span class="tag">渲染测试</span></div>
+        <p class="look"><b>已知问题：</b>镜框左右被切到画外，橙色 140mm 标尺没有对准框的外缘。你看的时候请确认：这个「切」是不是很难受。</p>
+        <div class="path">H:\ccwork\We-Media\工作台\v4\stills\v4-open-text.png</div>
+      </div>
+      <div class="imgwrap"><img src="media/v4-open-text.png" alt="V4 正面带标尺"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-body">
+        <div class="head"><span class="num">04</span><h3>V4 · 3/4 视角</h3><span class="tag">渲染测试</span></div>
+        <p class="look"><b>请看两点：</b>镜片是不是像一块不透明的塑料；镜腿像不像一根细杆。</p>
+        <div class="path">H:\ccwork\We-Media\工作台\v4\stills\v4-hero.png</div>
+      </div>
+      <div class="imgwrap"><img src="media/v4-hero.png" alt="V4 四分之三视角"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-body">
+        <div class="head"><span class="num">05</span><h3>V4 · 另外两张</h3><span class="tag">渲染测试</span></div>
+        <p class="look">左：正面平视。右：侧面。主要看厚度和镜腿连接处。</p>
+        <div class="path">v4-front.png / v4-side.png</div>
+      </div>
+      <div class="grid">
+        <img src="media/v4-front.png" alt="V4 正面">
+        <img src="media/v4-side.png" alt="V4 侧面">
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>三 · 声音样本</h2>
+
+    <article class="card">
+      <div class="card-body">
+        <div class="head"><span class="num">06</span><h3>合成声 · 云希</h3><span class="tag">只作对照</span></div>
+        <p class="look"><b>请只回答一句：</b>这个声音能不能接受。你等下自己录的那条，会和它放在一起比。</p>
+        <div class="path">H:\ccwork\We-Media\工作台\pilot-voice1.mp3 · 38KB</div>
+      </div>
+      <div style="padding:0 18px 18px"><audio controls preload="metadata" style="width:100%" src="media/pilot-voice1.mp3"></audio></div>
+    </article>
+  </section>
+
+  <section>
+    <h2>四 · 你接下来要录的</h2>
+    <div class="note">
+      <div class="h">录音规格</div>
+      <ol>
+        <li>安静房间，手机离嘴 20–30 厘米，别贴嘴，避免喷麦。</li>
+        <li>自然语速，不要念稿感；读错就停两秒重来，不用剪。</li>
+        <li>总长 60–90 秒就够，不用一次录完整片。</li>
+        <li>录完直接把文件发回 Orca 对话，或放到 H:\ccwork\We-Media\审核\ 下。</li>
+      </ol>
+    </div>
+
+    <article class="card">
+      <div class="card-body">
+        <div class="head"><span class="num">07</span><h3>试读台本</h3><span class="tag">直接照着念</span></div>
+        <p class="look">不用背。每段之间停半秒，念错就重来一遍这一句。</p>
+      </div>
+      <div style="padding:0 18px 22px">
+        <p style="font-size:19px;line-height:1.85;margin:0 0 18px">网上买眼镜，镜腿上那几个数字，你会先看哪个？</p>
+        <p style="font-size:19px;line-height:1.85;margin:0 0 18px">我后来发现，我最想知道的前框总宽，光看这几个数还真算不出来。</p>
+        <p style="font-size:19px;line-height:1.85;margin:0 0 18px">但就算知道总宽，也还有个坑。我做的第一版规则，就栽在这儿。</p>
+        <p style="font-size:19px;line-height:1.85;margin:0 0 18px">那直接看前框总宽，总该行了吧？我早先拿脸宽估了一个范围。后来拿另一副 140 毫米的框一对，它在范围里。可镜腿偏偏就压着我两边太阳穴。</p>
+        <p style="font-size:19px;line-height:1.85;margin:0 0 18px">我把眼镜转到上面看。前面这条线是框宽，往后走，真正贴到头的是这两条镜腿。你看，前面不动，只要镜腿往外打开一点，到了太阳穴这儿，两边的距离就变了。</p>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    本页由 章鱼学长Shadow 生成 · 手机 4G 可直接打开：https://7e11afa1a5fb39.app.lhr.life/<br>
+    同 Wi-Fi 备用：http://192.168.1.2:8787
+  </footer>
+</div>
+</body>
+</html>
